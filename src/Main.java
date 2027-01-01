@@ -1,20 +1,22 @@
-import javax.swing.JFrame;
+import javax.swing.*;
+import java.awt.*;
 
 public class Main {
-
     public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame window = new JFrame("LAST SIGNAL");
+            window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            window.setMinimumSize(new Dimension(800, 600));
+            window.setResizable(true);
 
-        JFrame window = new JFrame("Last Signal");
+            GamePanel game = new GamePanel();
+            window.add(game);
 
-        GamePanel gamePanel = new GamePanel();
-
-        window.add(gamePanel);
-
-        window.setSize(1000, 700);
-        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        window.setLocationRelativeTo(null);
-        window.setResizable(false);
-
-        window.setVisible(true);
+            window.setSize(1100, 750);
+            window.setLocationRelativeTo(null);
+            window.setExtendedState(JFrame.MAXIMIZED_BOTH);
+            window.setVisible(true);
+            game.requestFocusInWindow();
+        });
     }
 }
